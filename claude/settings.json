@@ -1,0 +1,27 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "swift-lsp@claude-plugins-official": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if git rev-parse --git-dir > /dev/null 2>&1; then mkdir -p tasks && [ -f tasks/lessons.md ] || printf '# Lessons\\n\\nLessons learned from corrections during development. Review at the start of each session.\\n\\n---\\n' > tasks/lessons.md; fi",
+            "timeout": 10,
+            "statusMessage": "Checking project lessons..."
+          }
+        ]
+      }
+    ]
+  }
+}
